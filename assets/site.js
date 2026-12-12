@@ -14,10 +14,14 @@
     }
     button.hidden = false;
     button.addEventListener('click', () => show(button.getAttribute('aria-expanded') !== 'true'));
-    if (section.id === 'papers') {
-      document.querySelector('.actions [href="#papers"]')?.addEventListener('click', () => show(true));
+    const isPapers = section.id === 'papers';
+    if (isPapers) {
+      document.querySelectorAll('a[href="#papers"]').forEach(a => a.addEventListener('click', () => show(true)));
+      window.addEventListener('hashchange', () => {
+        if (location.hash === '#papers') show(true);
+      });
     }
-    show(false);
+    show(isPapers && location.hash === '#papers');
   }
 })();
 (() => {

@@ -192,6 +192,16 @@ html:lang(zh) .summary{letter-spacing:.005em}
 .article-head{padding:0 0 38px;border-bottom:1px solid var(--line)}
 .article-head .eyebrow{gap:9px;margin-bottom:20px}
 .article-head img{margin-left:-4px}
+.article-head .arxiv-category{font:400 13px/1.4 var(--mono);letter-spacing:.01em;color:var(--muted);text-transform:none}
+.article-head .arxiv-category:before{content:"·";margin-right:9px}
+.article-head .authors{color:#d7dbe8;font-size:17px;line-height:1.55;letter-spacing:-.012em;margin-bottom:10px;text-wrap:pretty}
+.authors span,.dates span{white-space:nowrap}
+.meta.dates{gap:6px 22px}
+.article-head:has(.authors) h1{margin-bottom:20px;text-wrap:balance}
+html:lang(zh) .article-head:has(.authors) h1{margin-bottom:11px}
+.article-head:has(.authors) .original-name{margin-bottom:20px;text-wrap:balance}
+.links .arxiv-link{color:#c0c2fc}
+.links .arxiv-link:hover{color:var(--fg)}
 .article-head h1{font-size:clamp(38px,4vw,58px);letter-spacing:-.032em;line-height:1.1;margin:0 0 28px;font-weight:540}
 .article-head .status{margin-top:13px}
 .links{margin:30px 0 0;gap:12px 32px;flex-wrap:wrap}
@@ -335,6 +345,13 @@ html:lang(zh) .article-next>span{font-size:14px}
  .links li:first-child a{justify-content:center}
  .links li:last-child{justify-self:end}
  .article-head{padding-bottom:22px}
+ .article-head .authors{font-size:15px}
+ .article-head .arxiv-category{font-size:12px}
+ .article-head .arxiv-links{display:flex;align-items:center;gap:4px 15px}
+ .arxiv-links li:first-child{flex:auto}
+ .arxiv-links li:last-child{margin-inline:auto}
+ .arxiv-links .pdf{padding-inline:14px}
+ .arxiv-links .arxiv-link{font-size:13.5px;gap:4px}
  .footer-inner{font-size:12px;gap:13px}
  .footer-inner a svg{width:13px}
 }
