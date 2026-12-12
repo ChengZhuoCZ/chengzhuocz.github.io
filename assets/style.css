@@ -346,7 +346,7 @@ html:lang(zh) .article-next>span{font-size:14px}
  .links{display:grid;grid-template-columns:auto 1fr;gap:8px 21px;margin-top:22px;justify-items:center}
  .links li:first-child{grid-column:1/-1;justify-self:stretch}
  .links li:first-child a{justify-content:center}
- .links li:last-child{justify-self:end}
+ .links li:last-child:not(:only-child){justify-self:end}
  .article-head{padding-bottom:22px}
  .article-head .authors{font-size:15px}
  .article-head .arxiv-category{font-size:12px}
