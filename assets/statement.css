@@ -1,0 +1,80 @@
+/* Statement list and detail page */
+#statements .section-title h2{font-size:31px;letter-spacing:-.03em}
+html:lang(zh) #statements .section-title h2{font-size:27px;letter-spacing:.025em}
+#statements .section-title{margin-bottom:9px}
+.notice-entry{display:grid;grid-template-columns:100px minmax(0,1fr) auto;gap:0 clamp(22px,3.2vw,46px);align-items:baseline;padding:19px 0}
+.notice-entry time{font:13px/1.5 var(--mono);color:#979fb3;letter-spacing:.01em;white-space:nowrap}
+.notice-title{display:block;color:#e8ebf3;font-size:clamp(17px,1.31vw,19px);font-weight:485;line-height:1.5;letter-spacing:-.016em;text-wrap:balance}
+.notice-subtitle{display:block;color:#a7aebe;font-size:15px;line-height:1.58;margin-top:4px;text-wrap:pretty}
+html:lang(zh) .notice-title{word-break:normal;font-size:clamp(16px,1.25vw,18px);letter-spacing:.01em}
+.notice-follow,.toc-row{display:flex;align-items:center;gap:8px}
+.notice-follow{color:#bbc0ff;font-size:14px;line-height:1.45;white-space:nowrap}
+.notice-follow svg{width:16px}
+.notice-entry:hover .notice-title,.notice-entry:focus-visible .notice-title{color:#c2c4ff}
+.notice-entry:hover .notice-follow{color:#f5f6fa}
+.notice-entry:hover .notice-follow svg{transform:translateX(2px)}
+.record{width:min(780px,100% - 2 * var(--pad));margin:0 auto;padding:42px 0 76px}
+.record .back{margin-bottom:35px}
+.record-top{padding-bottom:27px;border-bottom:1px solid var(--line)}
+.record-top .eyebrow{margin-bottom:17px;letter-spacing:.105em}
+.record-top .eyebrow:before{content:"";height:1px;width:25px;background:#aaaaff}
+.record-top h1{font-size:clamp(34px,3.25vw,43px);line-height:1.14;letter-spacing:-.038em;font-weight:565;text-wrap:balance}
+.record-sub{margin:13px 0 20px;font-size:clamp(19px,1.7vw,22px);letter-spacing:-.017em;line-height:1.42;color:#c6ccda;text-wrap:balance}
+.record-by{display:flex;align-items:center;gap:8px 15px;flex-wrap:wrap;font-size:15px;color:var(--fg)}
+.record-by time{color:var(--muted);font:13px/1.5 var(--mono);border-left:1px solid #353949;padding-left:15px}
+.record-summary{margin-block:25px 28px;color:#d1d6e1;font-size:17px;line-height:1.76;letter-spacing:-.006em;text-wrap:pretty}
+.record-summary p+p{margin-top:13px}
+.editor-note{border-left:2px solid #9199d7;padding-left:19px;color:#b6bdce;font-size:15px;line-height:1.72}
+.editor-note h2{font-size:15px;font-weight:550;letter-spacing:.005em;margin-bottom:6px;color:#d9dbff}
+.editor-note a{color:#c6c7ff;text-decoration:underline;text-decoration-color:#626894;text-underline-offset:4px}
+.editor-note a:hover{color:white}
+.record .pdf-bar{display:flex;align-items:center;gap:17px;flex-wrap:wrap;margin-top:32px}
+.pdf-bar .primary{width:max-content;min-height:44px;gap:9px;font-size:14px}
+.pdf-bar small{font:13px/1.5 var(--mono);color:#a5acbe}
+.toc-block{margin-top:46px;border-top:1px solid var(--line);padding-top:24px}
+.toc-block h2{font-size:21px;font-weight:520;letter-spacing:-.01em;margin-bottom:9px}
+.toc-row{min-height:50px;padding:11px 0;gap:16px;color:var(--soft);font-size:15px}
+.toc-row+.toc-row{border-top:1px solid #1c202b}
+.toc-row .pg{width:83px;flex:none;font:13px/1.5 var(--mono);color:var(--muted)}
+.toc-row svg{margin-left:auto;width:16px;color:#bfbfff}
+html:lang(zh) .record-top h1{font-size:clamp(27px,3.1vw,38px);line-height:1.42;letter-spacing:0}
+html:lang(zh) .record-sub{font-size:clamp(17px,1.72vw,21px);letter-spacing:.01em;line-height:1.6;margin-top:8px}
+html:lang(zh) .record-summary{letter-spacing:.01em;line-height:1.96}
+html:lang(zh) .editor-note{line-height:1.9}
+html:lang(zh) .record .eyebrow{letter-spacing:.045em}
+@media(max-width:800px){
+ #statements{padding-bottom:42px}
+ #statements .section-title h2{font-size:27px}
+ html:lang(zh) #statements .section-title h2{font-size:23px}
+ .notice-entry{grid-template-columns:minmax(0,1fr) auto;gap:10px 12px;padding-top:11px}
+ .notice-entry time{font-size:12px}
+ .notice-copy{grid-column:1/-1;grid-row:2}
+ .notice-follow{grid-column:2;grid-row:1;font-size:13px;gap:4px}
+ .notice-subtitle{font-size:14px;text-wrap:balance}
+ .record{padding-top:20px}
+ .record .back{margin-bottom:22px}
+ .record-top{padding-bottom:22px}
+ .record-top h1{font-size:clamp(26px,7.3vw,37px);letter-spacing:-.025em}
+ html:lang(zh) .record-top h1{font-size:clamp(25px,6vw,33px)}
+ .record-sub{margin-block:10px 18px;font-size:18px}
+ .record-summary{margin:21px 0 24px;font-size:16px}
+ .editor-note{font-size:14.5px;padding-left:14px}
+ .record .pdf-bar{gap:11px 14px;margin-top:26px}
+ .pdf-bar small{font-size:12px}
+ .toc-row{gap:10px;font-size:14px}
+ .toc-row .pg{width:64px;font-size:12px}
+ .toc-block{margin-top:33px}
+}
+@media(max-width:365px){.record .pdf-bar .primary{padding-inline:16px}.record .pdf-bar{gap:11px}}
+
+.notice-subtitle,.record-sub{text-wrap:balance}
+.notice-title,.notice-subtitle,.record-top h1,.record-sub{overflow-wrap:normal}
+html:lang(zh) .notice-subtitle{line-height:1.72}
+html:lang(zh) .record-top h1{line-height:1.44}
+@media(max-width:560px){
+ .notice-subtitle{margin-top:7px}
+ .record-top .eyebrow{margin-bottom:13px}
+ .record-top h1{line-height:1.21}
+ .record-sub{font-size:16.5px;line-height:1.52}
+ html:lang(zh) .record-sub{font-size:16px;line-height:1.69}
+}
