@@ -121,7 +121,7 @@ main{overflow:clip}
 .collection li+li{border-top:1px solid #1e222d}
 .collection h3{margin:0;color:#e8ebf3;font-weight:485;font-size:clamp(17px,1.31vw,19px);line-height:1.44;letter-spacing:-.016em;text-wrap:balance}
 .collection :where(h3,.summary,.paper-body){min-width:0;overflow-wrap:anywhere}
-.collection .paper,.project>a{display:grid;align-items:baseline;gap:0 var(--index-gap);min-height:65px;padding:18px 0;position:relative}
+.collection .paper,.project>:where(a,.project-row){display:grid;align-items:baseline;gap:0 var(--index-gap);min-height:65px;padding:18px 0;position:relative}
 .collection .paper{grid-template-columns:100px minmax(0,1fr) auto}
 .paper time{font:13px/1.5 var(--mono);letter-spacing:.01em;color:#979fb3;white-space:nowrap}
 .paper .status{margin-top:4px;line-height:1.55;font-size:13px;color:var(--muted);gap:7px}
@@ -134,8 +134,12 @@ main{overflow:clip}
 .download:hover,.list-toggle:hover,.project>a:hover .outbound{color:#f2f4ff}
 .projects{display:grid;grid-template-columns:fit-content(42%) minmax(0,1fr) auto;column-gap:var(--index-gap)}
 .projects li{grid-column:1/-1;display:grid;grid-template-columns:subgrid}
-.project>a{grid-column:1/-1;grid-template-columns:subgrid}
+.project>:where(a,.project-row){grid-column:1/-1;grid-template-columns:subgrid}
 .project .summary{color:#a7aebe;font-size:15px;line-height:1.5;letter-spacing:-.01em;text-wrap:pretty}
+.project-row h3 a::after{content:"";position:absolute;inset:0}
+.project-row .summary{position:relative;line-height:1.7}
+.project-row .summary a{color:#b7bafb;text-decoration:underline;text-underline-offset:.2em;text-decoration-color:#676a9e}
+.project-row .summary a:is(:hover,:focus-visible){color:#f2f4ff;text-decoration-color:currentColor}
 .list-toggle{order:2;font-weight:440;min-height:42px}
 .list-toggle[aria-expanded="false"] span+span,.list-toggle[aria-expanded="true"] span:first-child{display:none}
 .list-toggle[aria-expanded="true"] svg{transform:rotate(180deg)}
@@ -145,13 +149,13 @@ html:lang(zh) .summary{letter-spacing:.005em}
 @supports not (grid-template-columns:subgrid){
  .projects{display:block}
  .projects li{display:block}
- .project>a{grid-template-columns:minmax(0,38%) minmax(0,1fr) auto}
+ .project>:where(a,.project-row){grid-template-columns:minmax(0,38%) minmax(0,1fr) auto}
 }
 @media(max-width:1050px){
  .collection{--index-gap:22px}
  .projects{display:block}
  .projects li{display:block}
- .project>a{grid-template-columns:minmax(0,1fr) auto;gap:3px 14px;padding:14px 0}
+ .project>:where(a,.project-row){grid-template-columns:minmax(0,1fr) auto;gap:3px 14px;padding:14px 0}
  .project .summary{grid-column:1/-1;grid-row:2;font-size:14px}
 }
 @media(max-width:800px){
@@ -170,7 +174,7 @@ html:lang(zh) .summary{letter-spacing:.005em}
  .outbound svg,.download svg,.list-toggle svg{width:14px;height:14px}
 }
 @media(max-width:560px){
- .project>a{gap:5px 12px}
+ .project>:where(a,.project-row){gap:5px 12px}
  .outbound{font-size:0;align-self:start;gap:0;margin-top:3px}
  .outbound svg{width:18px;height:18px}
  .paper .status{line-height:1.55}
@@ -185,7 +189,7 @@ html:lang(zh) .summary{letter-spacing:.005em}
  .collection li{break-inside:avoid}
  .collection li+li{border-color:var(--line)}
  .collection h3,.collection .summary,.collection time,.collection .download{color:var(--fg)}
- .projects,.project>a{display:block}
+ .projects,.project>:where(a,.project-row){display:block}
 }
 /* Reading view */
 .detail{max-width:780px;padding:42px 0 95px}
