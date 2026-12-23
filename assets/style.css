@@ -201,6 +201,8 @@ html:lang(zh) .summary{letter-spacing:.005em}
 .article-head .arxiv-category:before{content:"·";margin-right:9px}
 .article-head .authors{color:#d7dbe8;font-size:17px;line-height:1.55;letter-spacing:-.012em;margin-bottom:10px;text-wrap:pretty}
 .authors span,.dates span{white-space:nowrap}
+.authors a[rel="author"],.record-by a[rel="author"]{text-decoration:underline;text-underline-offset:.2em;text-decoration-color:#676a9e}
+.authors a[rel="author"]:hover,.record-by a[rel="author"]:hover{text-decoration-color:currentColor}
 .meta.dates{gap:6px 22px}
 .article-head:has(.authors) h1{margin-bottom:20px;text-wrap:balance}
 html:lang(zh) .article-head:has(.authors) h1{margin-bottom:11px}
